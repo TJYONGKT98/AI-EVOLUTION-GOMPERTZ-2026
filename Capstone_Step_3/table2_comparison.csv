@@ -1,0 +1,7 @@
+Model,Error inside 0-15 y (m),Error outside 15-40 y (m),Predicted 90% year,Passes,Passes across 6 seeds,Time per answer (ms),Size (parameters)
+Law-only model,0.0022,0.017,36.64,Yes,-,0.045,1153
+"Example-learner, 5 examples",0.1926,0.784,36.19,Yes,1 of 6,0.033,1153
+"Example-learner, 10 examples",0.0736,6.332,29.52,No,0 of 6,0.043,1153
+"Example-learner, 20 examples",0.0670,5.884,29.98,No,0 of 6,0.033,1153
+"Example-learner, 50 examples",0.0788,8.518,28.38,No,0 of 6,0.037,1153
+Smallest passing law-only model (width 8),0.0045,0.017,36.73,Yes,-,0.051,97
