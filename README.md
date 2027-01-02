@@ -2,6 +2,8 @@ Capstone project for The Evolution of Machine Learning and AI (SETU).
 
 The project asks whether a model that learns only from the Gompertz growth law, with no measured data, can predict the year a Sitka spruce stand reaches 90% of its maximum height, within ±0.5 years of the exact formula. This repository holds the notebooks behind each section of the report.
 
+
+
 Step 1: the law and its answer sheet
 
 Notebook: capstone_step1.ipynb
@@ -25,6 +27,8 @@ Success-test window for the model (Step 2)	36.18 to 37.18 years
 
 The random seed is fixed at 42. Step 1 itself has no randomness, so it gives the same results on every run.
 
+
+
 Step 2: the model that learns only from the law
 
 Notebook: capstone_step2.ipynb
@@ -46,6 +50,8 @@ Time per answer	about 0.1 ms
 
 The random seed is fixed at 42. Results on other hardware or PyTorch versions may differ in the last decimal place, but the test should still pass.
 
+
+
 Step 3: the comparison
 
 Notebook: capstone_step3.ipynb (about 8 to 10 minutes to run)
@@ -63,6 +69,9 @@ Example-learners, largest error beyond year 15	0.8 to 8.8 m (median 4.6 m) over 
 Example-learner runs passing the success test	1 of 24
 Example-learner runs never reaching 90% of maximum height	18 of 24
 Smallest passing law-only model	width 8, 97 parameters (90% year 36.72 years)
+
+
+
 Step 4: the checks
 
 Notebook: capstone_step4.ipynb (about 1 minute to run)
@@ -83,6 +92,22 @@ Tallest height of the example-learner (20 examples)	about 34.0 m, exceeding K fr
 Exact 90% year with r −20% / +20%	45.85 years / 30.57 years (model: 36.67 years)
 Model off by	about −9.2 years / +6.1 years
 Model's own score in all three cases	about 9 × 10⁻⁹: unchanged, so no warning
+
+
+
+Step 5: the course report pack and the language-model test
+
+Notebook: capstone_step5.ipynb, repurposed from the Week 11 lab notebook provided by the module lecturer, Dr Indrakshi Dey. The lab's tools and structure are unchanged; Part 2 is filled in for this project's Gompertz law.
+
+Part 2 re-runs the project with the course's own tools (JAX) and saves report_pack.zip, showing that the work reproduces from the top.
+The success test is written as a height: at 36.68 years, the height must be within 0.15 m of the answer sheet. That equals ±0.5 years, as the stand grows about 0.30 m a year there. Result: passed.
+The language-model test (report Section 7): llama3.2:1b was asked the success-test question three times through Ollama, in a terminal on the author's PC. Its answers were 1.07 m, 5.83 m and 0.0169 m against the exact 27.28 m, so none passed. They took 19.5, 2.7 and 1.9 seconds.
+
+The report's other numbers come from Steps 1 to 4, which use PyTorch and train for longer, so they are more accurate than the pack.
+
+
+
+
 How to run
 In Google Colab (recommended)
 Go to colab.research.google.com and choose File → Upload notebook, or open the notebook straight from this repository with File → Open notebook → GitHub.
@@ -96,7 +121,7 @@ bash
 pip install -r requirements.txt
 jupyter notebook capstone_step1.ipynb
 
-Then run the notebooks in order: Steps 1, 2, 3 and 4.
+Then run the notebooks in order: Steps 1 to 5.
 
 Files
 File	What it is
@@ -114,12 +139,18 @@ smallest_law_only_model.pt	The smallest law-only model that passes (97 parameter
 capstone_step4.ipynb	Step 4: the checks (new points, must always be true, wrong-law test)
 table3_checks.csv	Table 3 for report Section 6
 figure6_wrong_law_test.png	Figure 6 for report Section 6
+capstone_step5.ipynb	Step 5: the course report pack and the language-model test (repurposed from Dr Dey's Week 11 lab)
+report_pack.zip	The course report pack produced by Step 5
 requirements.txt	Python packages needed
 README.md	This file
+
+
+
 Sources for the constants
 Planting height: the 20–40 cm plant height range in Nieuwenhuis, M. and Egan, D. (2002) An evaluation and comparison of mechanised and manual tree planting on afforestation and reforestation sites in Ireland, International Journal of Forest Engineering, 13(2), 11–23 (core.ac.uk).
 12 m at 15 years for yield class 24–30: Teagasc, Part one: Thinning of high-yielding Sitka spruce – an overview and results (teagasc.ie).
 25 m at 34 years and 30 m at 45 years for yield class 24: Irish Farmers Journal (2022), The advantages of letting your forest mature (farmersjournal.ie).
 AI use
 
-AI tools were used in this project, and each use is recorded in the AI-use log (report Appendix B). For Steps 1 to 4, Claude supported in wroting the notebooks and drafted this README according to the authors specs. The author ran the notebook in Colab and checked the results against the exact formula.
+
+AI tools were used in this project, and each use is recorded in the AI-use log (report Appendix B). For Steps 1 to 4, Claude supported in wroting the notebooks and drafted this README according to the authors specs. For Step 5, the course's Week 11 notebook, Claude assited in filling in Part 2. The author ran the notebook in Colab and checked the results against the exact formula.

@@ -1,8 +1,10 @@
 # Python 3.10 or later
-# Tested with numpy 2.5.3, scipy 1.18.1, matplotlib 3.11.2, torch 2.16.0 (Python 3.13)
+# Tested with numpy 2.5.3, scipy 1.18.1, matplotlib 3.11.2, torch 2.16.0, jax 0.12.2 (Python 3.13)
 # Google Colab already includes all of these.
 numpy>=1.24
 scipy>=1.10
 matplotlib>=3.7
 torch>=2.0
+jax>=0.4        # used by the course's Week 11 notebook (Step 5)
+requests
 jupyter
