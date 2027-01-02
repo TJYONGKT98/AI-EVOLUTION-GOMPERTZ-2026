@@ -1,0 +1,4 @@
+Check,What was tested,Result,Verdict
+New points,"Model scored at 199 midpoints between the 200 checking points, and every 0.001 y",Largest error 0.0053 m at new points vs 0.0053 m at checking points,PASS
+Must always be true,"Height never exceeds K = 30.3 m and never decreases (every 0.001 y, 0-40 y)",Tallest 28.12 m; largest drop 0e+00 m (example-learner: tallest 34.0 m),PASS
+Wrong-law test,r changed by -20% and +20%,Exact 90% year 45.9 y and 30.6 y vs model 36.7 y (off by -9.2 y and +6.1 y); own score unchanged at 9e-09,Own score gave NO warning

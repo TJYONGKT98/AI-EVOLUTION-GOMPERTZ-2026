@@ -63,6 +63,26 @@ Example-learners, largest error beyond year 15	0.8 to 8.8 m (median 4.6 m) over 
 Example-learner runs passing the success test	1 of 24
 Example-learner runs never reaching 90% of maximum height	18 of 24
 Smallest passing law-only model	width 8, 97 parameters (90% year 36.72 years)
+Step 4: the checks
+
+Notebook: capstone_step4.ipynb (about 1 minute to run)
+
+Three checks on the law-only model from Step 2, loaded from law_only_model.pt (retrained if missing):
+
+New points: the model is scored at the 199 midpoints between its 200 checking points, and on a grid every 0.001 years.
+Must always be true: the height never exceeds K = 30.3 m and never decreases. An example-learner from Step 3 is checked too, for contrast.
+Wrong-law test: r is changed by −20% and +20%, and the model's 90% year is compared with the exact answer for each. The test also asks whether the model's own score (its law loss) would have warned the forester.
+
+Outputs: Table 3 (table3_checks.csv) and Figure 6 (figure6_wrong_law_test.png).
+
+Expected results
+Result	Value
+Largest error at new points vs checking points	about 0.005 m for both (no hidden errors)
+Tallest height of the law-only model	about 28.1 m, below K = 30.3 m; it never shrinks
+Tallest height of the example-learner (20 examples)	about 34.0 m, exceeding K from year 33.9
+Exact 90% year with r −20% / +20%	45.85 years / 30.57 years (model: 36.67 years)
+Model off by	about −9.2 years / +6.1 years
+Model's own score in all three cases	about 9 × 10⁻⁹: unchanged, so no warning
 How to run
 In Google Colab (recommended)
 Go to colab.research.google.com and choose File → Upload notebook, or open the notebook straight from this repository with File → Open notebook → GitHub.
@@ -76,7 +96,7 @@ bash
 pip install -r requirements.txt
 jupyter notebook capstone_step1.ipynb
 
-Then run the notebooks in order: Step 1, Step 2, then Step 3.
+Then run the notebooks in order: Steps 1, 2, 3 and 4.
 
 Files
 File	What it is
@@ -91,12 +111,15 @@ table2_comparison.csv	Table 2 for report Section 5
 figure4_error_vs_examples.png	Figure 4 for report Section 5
 figure5_outside_range.png	Figure 5 for report Section 5
 smallest_law_only_model.pt	The smallest law-only model that passes (97 parameters)
+capstone_step4.ipynb	Step 4: the checks (new points, must always be true, wrong-law test)
+table3_checks.csv	Table 3 for report Section 6
+figure6_wrong_law_test.png	Figure 6 for report Section 6
 requirements.txt	Python packages needed
 README.md	This file
 Sources for the constants
-Planting height: the 20–40 cm plant height range in an Irish study of mechanised and manual Sitka spruce planting (core.ac.uk).
+Planting height: the 20–40 cm plant height range in Nieuwenhuis, M. and Egan, D. (2002) An evaluation and comparison of mechanised and manual tree planting on afforestation and reforestation sites in Ireland, International Journal of Forest Engineering, 13(2), 11–23 (core.ac.uk).
 12 m at 15 years for yield class 24–30: Teagasc, Part one: Thinning of high-yielding Sitka spruce – an overview and results (teagasc.ie).
-25 m at 34 years and 30 m at 45 years for yield class 24: Irish Farmers Journal, The advantages of letting your forest mature (farmersjournal.ie).
+25 m at 34 years and 30 m at 45 years for yield class 24: Irish Farmers Journal (2022), The advantages of letting your forest mature (farmersjournal.ie).
 AI use
 
-AI tools were used in this project, and each use is recorded in the AI-use log (report Appendix B). For Steps 1 to 3, Claude drafted the notebooks and this README. The author ran the notebook in Colab and checked the results against the exact formula.
+AI tools were used in this project, and each use is recorded in the AI-use log (report Appendix B). For Steps 1 to 4, Claude supported in wroting the notebooks and drafted this README according to the authors specs. The author ran the notebook in Colab and checked the results against the exact formula.
