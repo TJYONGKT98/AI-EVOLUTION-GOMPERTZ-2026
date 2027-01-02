@@ -149,7 +149,7 @@ README.md	This file
 Sources for the constants
 Planting height: the 20–40 cm plant height range in Nieuwenhuis, M. and Egan, D. (2002) An evaluation and comparison of mechanised and manual tree planting on afforestation and reforestation sites in Ireland, International Journal of Forest Engineering, 13(2), 11–23 (core.ac.uk).
 12 m at 15 years for yield class 24–30: Teagasc, Part one: Thinning of high-yielding Sitka spruce – an overview and results (teagasc.ie).
-25 m at 34 years and 30 m at 45 years for yield class 24: Irish Farmers Journal (2022), The advantages of letting your forest mature (farmersjournal.ie).
+25 m at 34 years and 30 m at 45 years for yield class 24: Irish Farmers Journal (2017), The advantages of letting your forest mature (farmersjournal.ie).
 AI use
 
 
